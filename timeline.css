@@ -1,0 +1,414 @@
+:root {
+    /* Color system */
+    --red2: rgba(254, 226, 226, 0.6);
+    --red9: #dc2626;
+    --blue2: rgba(224, 242, 254, 0.6);
+    --blue9: #0284c7;
+    --green2: rgba(220, 252, 231, 0.6);
+    --green9: #16a34a;
+    
+    /* App theme colors */
+    --app-bg: #ffffff;
+    --app-text: #111111;
+    --app-border: #e5e5e5;
+    --app-hover: rgba(0, 0, 0, 0.05);
+    
+    /* Project colors */
+    --project-bg: #ffffff;
+    --project-border: #e5e5e5;
+    --project-text: #111111;
+}
+
+/* Font declarations */
+@font-face {
+    font-family: 'CommitMonoBold';
+    src: url('fonts/commit-mono-bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'CommitMonoRegular';
+    src: url('fonts/commit-mono-regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Reset defaults */
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Timeline grid structure */
+.timeline-container {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'CommitMonoRegular', sans-serif;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    box-sizing: border-box;
+}
+
+/* Header section for controls */
+.timeline-header {
+    padding: 12px;
+    background-color: var(--app-bg);
+    border-bottom: 1px solid var(--app-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timeline-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--app-text);
+}
+
+.timeline-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.timeline-control-button {
+    background-color: var(--app-bg);
+    border: 1px solid var(--app-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: var(--app-text);
+    cursor: pointer;
+}
+
+.timeline-control-button:hover {
+    background-color: var(--app-hover);
+}
+
+/* Time scale containers need proper overflow handling */
+.timeline-scale-quarters,
+.timeline-scale-months,
+.timeline-scale-days {
+    position: relative;
+    height: 24px;
+    background-color: var(--app-bg);
+    margin-left: 200px; /* Match sidebar width */
+    overflow: hidden;
+}
+
+.scale-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    white-space: nowrap;
+}
+
+/* Add a wrapper div inside each scale to hold the markers */
+.timeline-scale-quarters > div,
+.timeline-scale-months > div,
+.timeline-scale-days > div {
+    position: relative;
+    display: inline-flex;
+    will-change: margin-left; /* Performance optimization for animation */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.timeline-scale-quarters::-webkit-scrollbar,
+.timeline-scale-months::-webkit-scrollbar,
+.timeline-scale-days::-webkit-scrollbar {
+    display: none;
+}
+
+/* Make sure the quarter, month and day markers display properly */
+.quarter-marker, .month-marker, .day-marker {
+    flex-shrink: 0;
+    text-align: center;
+    border-radius: 8px;
+    color: var(--app-text);
+    padding: 4px 0;
+    font-size: 12px;
+    box-sizing: border-box;
+    display: inline-block; /* Ensure proper display */
+}
+
+
+/* Day styling */
+.day-marker {
+    width: 24px; /* Keep fixed width for days */
+    padding: 2px 0;
+    font-size: 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Weekend styling */
+.day-marker.weekend {
+    color: rgba(var(--color-text-rgb), 0.5);
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Today highlight - higher specificity and important for weekend override */
+.day-marker.today {
+    background-color: #dc2626 !important;
+    color: white;
+    font-weight: 500;
+    height: 100%;
+}
+
+/* Scrollable content area */
+.timeline-content {
+    display: flex;
+    height: calc(100vh - 112px); /* Adjust based on your header heights */
+    overflow: hidden;
+}
+
+/* Sidebar styles */
+.timeline-sidebar {
+    position: fixed;
+    width: 200px;
+    border-right: 1px solid var(--app-border);
+    background-color: var(--app-bg);
+    padding: 8px;
+    padding-top: 20px;
+    height: calc(100vh - 112px);
+    overflow-y: auto;
+    z-index: 2;
+}
+
+/* Main timeline area - important for scrolling */
+.timeline-main {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: auto;
+    background-color: #fcfcfc;
+    scroll-behavior: smooth;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Projects container */
+.timeline-projects {
+    position: relative;
+    min-height: 500px;
+    padding-top: 20px;
+    margin-left: 200px; /* Match sidebar width */
+}
+
+/* Horizontal grid lines */
+.timeline-grid-lines {
+    position: absolute;
+    top: 0;
+    left: 200px; /* Match sidebar width */
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+/* Grid line styling */
+.timeline-grid-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.timeline-grid-line.month-divider {
+    background-color: rgba(0, 0, 0, 0.1);
+    width: 2px;
+}
+
+.timeline-grid-line.quarter-divider {
+    background-color: rgba(0, 0, 0, 0.2);
+    width: 2px;
+}
+
+/* Sidebar project styles */
+.sidebar-project {
+    padding: 8px 12px;
+    margin: 4px 0;
+    margin-bottom: 16px; /* Increase spacing between sidebar projects */
+    border-radius: 4px;
+    color: var(--app-text);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-project:hover {
+    background-color: var(--app-hover);
+}
+
+.sidebar-project.active {
+    background-color: var(--color-hover);
+    font-weight: bold;
+}
+
+/* Project rendering styles */
+.project-item {
+    position: absolute;
+    background-color: #fff;
+    border-radius: 8px;
+    margin: 4px 0;
+    display: flex;
+    flex-direction: column;
+    cursor: grab;
+    z-index: 2;
+    border: 1px solid var(--project-border);
+    box-sizing: border-box;
+    overflow: hidden;
+    user-select: none;
+}
+
+.project-item.dragging {
+    cursor: grabbing;
+    opacity: 0.9;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Resize handles */
+.resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    cursor: col-resize;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.2s;
+    background-color: var(--project-border);
+}
+
+.resize-handle:hover,
+.project-item.resizing .resize-handle {
+    opacity: 0.5;
+}
+
+.resize-handle.left {
+    left: 0;
+    border-radius: 8px 0 0 8px;
+}
+
+.resize-handle.right {
+    right: 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.project-item.resizing {
+    cursor: col-resize;
+    opacity: 0.9;
+    z-index: 1000;
+}
+
+.project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background-color: var(--project-bg);
+    margin-bottom: 0; /* Remove margin as we want tasks to be flush */
+}
+
+.project-item .project-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--project-text, var(--app-text));
+    margin-right: 8px;
+    font-family: 'CommitMonoBold', sans-serif;
+    font-size: 13px;
+}
+
+.project-item .project-duration {
+    font-size: 12px;
+    color: var(--project-text);
+    margin-left: auto;
+}
+
+/* Hide all action buttons */
+.project-item button,
+.task-item button,
+.ph-bold.ph-target,
+.ph-bold.ph-pencil,
+.ph-bold.ph-trash,
+.ph-bold.ph-clock {
+    display: none !important;
+}
+
+/* Task container inside project */
+.tasks-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 0; /* Remove gap as we want borders to touch */
+}
+
+/* Task styles */
+.task-item {
+    position: relative;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 1px solid var(--project-border);
+    border-right: 1px solid var(--project-border);
+    margin: 0;
+}
+
+.task-item:last-child {
+    border-right: none;
+}
+
+/* Style tasks differently based on project type */
+.project-item[data-type="blue"] .task-item {
+    background-color: var(--blue2);
+}
+
+.project-item[data-type="red"] .task-item {
+    background-color: var(--red2);
+}
+
+.project-item[data-type="green"] .task-item {
+    background-color: var(--green2);
+}
+
+.task-item .task-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    margin-right: 5px;
+    color: var(--project-text);
+}
+
+.task-item .task-duration {
+    font-size: 9px;
+    color: var(--project-text);
+}
+
+.timeline-today-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--red9);
+    z-index: 1; /* Above grid lines but below projects */
+    pointer-events: none; /* Allow clicking through the line */
+} 

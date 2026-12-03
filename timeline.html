@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Web App</title>
+    <link rel="stylesheet" href="colors.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="timeline.css">
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css"
+    />
+</head>
+<body>
+    <div class="timeline-container">
+        <!-- Header with app title and controls -->
+        <div class="timeline-header">
+            <div class="timeline-title">Timeline</div>
+            <div class="timeline-controls">
+                <button class="timeline-control-button add-project-button">
+                    <i class="ph-bold ph-plus"></i> Add Project
+                </button>
+                <button class="timeline-control-button zoom-in-button">
+                    <i class="ph-bold ph-magnifying-glass-plus"></i>
+                </button>
+                <button class="timeline-control-button zoom-out-button">
+                    <i class="ph-bold ph-magnifying-glass-minus"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Time scale sections -->
+        <div class="timeline-scale-quarters"></div>
+        <div class="timeline-scale-months"></div>
+        <div class="timeline-scale-days"></div>
+        
+        <!-- Main content area -->
+        <div class="timeline-content">
+            <!-- Sidebar for project names -->
+            <div class="timeline-sidebar">
+                <!-- Projects will be added here dynamically -->
+            </div>
+            
+            <!-- Main timeline area for projects -->
+            <div class="timeline-main">
+                <div class="timeline-grid-lines"></div>
+                <div class="timeline-projects">
+                    <!-- Projects will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Color theme switcher will appear here -->
+    
+    <script src="script.js"></script>
+    <script src="timeline.js"></script>
+</body>
+</html> 

@@ -8,87 +8,93 @@
 @import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/orange.css");
 @import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/yellow.css");
 
+/* Dark color scales */
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/blue-dark.css");
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/green-dark.css");
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/gray-dark.css");
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/red-dark.css");
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/pink-dark.css");
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/purple-dark.css");
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/teal-dark.css");
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/orange-dark.css");
+@import url("https://cdn.jsdelivr.net/npm/@radix-ui/colors@0.1.8/yellow-dark.css");
+
+/* Base neutral styling for the app */
 :root {
-    --color-theme: 'blue';
-
-    /* Define color steps for the theme */
-    --color-bg: var(--blue2);
-    --color-text: var(--blue11);
-    --color-border: var(--blue6);
-    --color-hover: var(--blue4);
-    --color-container-hover: var(--blue3);
+    /* Neutral colors for the app interface */
+    --app-bg: white;
+    --app-text: black;
+    --app-border: #e0e0e0;
+    --app-hover: #f5f5f5;
+    
+    /* RGB versions for opacity */
+    --app-text-rgb: 0, 0, 0;
+    --app-border-rgb: 224, 224, 224;
 }
 
-/* Add green theme variables */
-:root[data-theme="green"] {
-    --color-bg: var(--green2);
-    --color-text: var(--green11);
-    --color-border: var(--green6);
-    --color-hover: var(--green4);
-    --color-container-hover: var(--green3);
+/* Project color themes - these are used only for projects */
+/* Each project can have its own theme without affecting the app UI */
+.project-blue {
+    --project-color: var(--blue9);
+    --project-bg: var(--blue2);
+    --project-text: var(--blue11);
+    --project-border: var(--blue6);
 }
 
-/* Gray theme */
-:root[data-theme="gray"] {
-    --color-bg: var(--gray2);
-    --color-text: var(--gray11);
-    --color-border: var(--gray6);
-    --color-hover: var(--gray4);
-    --color-container-hover: var(--gray3);
+.project-green {
+    --project-color: var(--green9);
+    --project-bg: var(--green2);
+    --project-text: var(--green11);
+    --project-border: var(--green6);
 }
 
-/* Red theme */
-:root[data-theme="red"] {
-    --color-bg: var(--red2);
-    --color-text: var(--red11);
-    --color-border: var(--red6);
-    --color-hover: var(--red4);
-    --color-container-hover: var(--red3);
+.project-gray {
+    --project-color: var(--gray9);
+    --project-bg: var(--gray2);
+    --project-text: var(--gray11);
+    --project-border: var(--gray6);
 }
 
-/* Pink theme */
-:root[data-theme="pink"] {
-    --color-bg: var(--pink2);
-    --color-text: var(--pink11);
-    --color-border: var(--pink6);
-    --color-hover: var(--pink4);
-    --color-container-hover: var(--pink3);
+.project-red {
+    --project-color: var(--red9);
+    --project-bg: var(--red2);
+    --project-text: var(--red11);
+    --project-border: var(--red6);
 }
 
-/* Purple theme */
-:root[data-theme="purple"] {
-    --color-bg: var(--purple2);
-    --color-text: var(--purple11);
-    --color-border: var(--purple6);
-    --color-hover: var(--purple4);
-    --color-container-hover: var(--purple3);
+.project-pink {
+    --project-color: var(--pink9);
+    --project-bg: var(--pink2);
+    --project-text: var(--pink11);
+    --project-border: var(--pink6);
 }
 
-/* Teal theme */
-:root[data-theme="teal"] {
-    --color-bg: var(--teal2);
-    --color-text: var(--teal11);
-    --color-border: var(--teal6);
-    --color-hover: var(--teal4);
-    --color-container-hover: var(--teal3);
+.project-purple {
+    --project-color: var(--purple9);
+    --project-bg: var(--purple2);
+    --project-text: var(--purple11);
+    --project-border: var(--purple6);
 }
 
-/* Orange theme */
-:root[data-theme="orange"] {
-    --color-bg: var(--orange2);
-    --color-text: var(--orange11);
-    --color-border: var(--orange6);
-    --color-hover: var(--orange4);
-    --color-container-hover: var(--orange3);
+.project-teal {
+    --project-color: var(--teal9);
+    --project-bg: var(--teal2);
+    --project-text: var(--teal11);
+    --project-border: var(--teal6);
 }
 
-/* Yellow theme */
-:root[data-theme="yellow"] {
-    --color-bg: var(--yellow2);
-    --color-text: var(--yellow11);
-    --color-border: var(--yellow6);
-    --color-hover: var(--yellow4);
-    --color-container-hover: var(--yellow3);
+.project-orange {
+    --project-color: var(--orange9);
+    --project-bg: var(--orange2);
+    --project-text: var(--orange11);
+    --project-border: var(--orange6);
+}
+
+.project-yellow {
+    --project-color: var(--yellow9);
+    --project-bg: var(--yellow2);
+    --project-text: var(--yellow11);
+    --project-border: var(--yellow6);
 }
 
 /* Apply the colors to your components */
